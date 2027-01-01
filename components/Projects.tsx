@@ -98,7 +98,7 @@ function ProjectArticle({ project, onClose }: { project: Project; onClose: () =>
                     </p>
                     {project.technologies && project.technologies.length > 0 && (
                         <p className="mt-3 text-sm leading-relaxed text-gray-800">
-                            <span className="font-bold">Skills.</span>{' '}
+                            <span className="font-bold">Skills:</span>{' '}
                             {project.technologies.join(', ')}
                         </p>
                     )}

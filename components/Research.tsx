@@ -58,7 +58,7 @@ export default function Research({ research }: ResearchProps) {
                             <p className="entry-body"><Words text={item.description} /></p>
                             {item.keywords && item.keywords.length > 0 && (
                                 <p className="entry-body">
-                                    <span className="font-bold"><Words text="Skills." /></span>{' '}
+                                    <span className="font-bold"><Words text="Skills:" /></span>{' '}
                                     <Words text={item.keywords.join(', ')} />
                                 </p>
                             )}

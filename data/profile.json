@@ -29,8 +29,8 @@
             ],
             "keywords": [
                 "Python",
-                "Digital Signal Processing",
-                "Neuroscience"
+                "Community Detection",
+                "Connectomics"
             ]
         },
         {
@@ -56,6 +56,19 @@
     "projects": [
         {
             "id": "1",
+            "title": "2027 ADI DevFest Website",
+            "description": "Worked with design team for the 2027 Columbia DevFest Hackathon website",
+            "technologies": [
+                "Figma",
+                "Procreate"
+            ],
+            "period": "Aug 2026 - Apr 2027",
+            "github": "https://github.com/adicu/Devfest-2027",
+            "link": "https://columbiadevfest.com/",
+            "image": "/images/Devfest27.png"
+        },
+        {
+            "id": "2",
             "title": "2026 Columbia Commencement Digital Special Edition",
             "description": "Special edition website showcasing newspaper coverage of Columbia University's 2026 commencement",
             "technologies": [
@@ -69,7 +82,7 @@
             "image": "/images/Commencement.png"
         },
         {
-            "id": "2",
+            "id": "3",
             "title": "Childcare in the City: NYC Open Data Week",
             "description": "As an intern for the Barnard CSC, used logistic regressions and other data analysis techniques to study the relationship between family leave and employment",
             "technologies": [
@@ -81,7 +94,7 @@
             "image": "/images/ODW.png"
         },
         {
-            "id": "3",
+            "id": "4",
             "title": "Linear Algebra in Epidemiology",
             "description": "Co-authored expository math paper justifying the next-generation model for quantifying the infectiousness of diseases; Specific case study of the 2015 Ethiopian Measles Outbreak; Honors Math A final project",
             "technologies": [
@@ -94,7 +107,7 @@
             "image": "/images/LinAlg.png"
         },
         {
-            "id": "4",
+            "id": "5",
             "title": "Drivetrain & Autonomous Director, FRC Team 1868 - Space Cookies",
             "description": "Led development of autonomous sequences for 50+ member robotics team; 2x World Championship qualifiers",
             "technologies": [
@@ -108,7 +121,7 @@
             "image": "/images/SonaliRobot2.png"
         },
         {
-            "id": "5",
+            "id": "6",
             "title": "Co-Founder, Hackakhan",
             "description": "Started Khan Lab's School annual edTech hackathon; Grew to 100+ participants in 3 years",
             "period": "Sep 2022 - May 2025",
