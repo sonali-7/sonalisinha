@@ -4,10 +4,11 @@ import Link from 'next/link'
 
 export default function Navigation() {
     const navLinks = [
-        { href: '#home', label: 'Home' },
-        { href: '#projects', label: 'Projects' },
-        { href: '#research', label: 'Research' },
+        { href: '/', label: 'Home' },
+        { href: '/#projects', label: 'Projects' },
+        { href: '/#research', label: 'Research' },
         { href: 'https://substack.com/@sonalisinha1/posts', label: 'Blog' },
+        // { href: "/play", label: 'Play' },
     ]
 
     return (
