@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { withBasePath } from '@/utils/path'
+import Words from '@/components/Words'
 
 interface Project {
     id: string
@@ -144,7 +145,7 @@ export default function Projects({ projects }: ProjectsProps) {
     return (
         <section id="projects" className="py-4 pb-0">
             <div className="section-container">
-                <h2 className="section-title">Projects</h2>
+                <h2 className="section-title"><Words text="Projects" /></h2>
                 <div className="project-scroller flex gap-3 overflow-x-auto snap-x snap-mandatory pb-3">
                     {projects.map((project) => (
                         <button

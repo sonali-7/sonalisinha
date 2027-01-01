@@ -1,5 +1,5 @@
 'use client'
-
+import Link from 'next/link'
 import { useEffect, useRef } from 'react'
 
 const LENGTH = 20
@@ -93,9 +93,17 @@ export default function PlayScene() {
     }, [])
 
     return (
-        <pre
-            ref={preRef}
-            className="fixed inset-0 overflow-hidden font-mono text-sm text-gray-900"
-        />
+        <>
+            <pre
+                ref={preRef}
+                className="fixed inset-0 overflow-hidden font-mono text-sm text-gray-900"
+            />
+            <Link
+                href="/?snake=1"
+                className="fixed bottom-4 left-1/2 z-10 -translate-x-1/2 text-xs text-gray-600 underline underline-offset-2"
+            >
+                more
+            </Link>
+        </>
     )
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { withBasePath } from '@/utils/path'
+import Words from '@/components/Words'
 
 interface PersonalInfo {
     name: string
@@ -59,13 +60,13 @@ export default function Hero({ personalInfo }: HeroProps) {
                     <div className="flex flex-col self-stretch">
                         <div>
                             <h1 className="text-2xl sm:text-2xl font-bold text-gray-900">
-                                {personalInfo.name}
+                                <Words text={personalInfo.name} />
                             </h1>
                             <p className="mt-1 text-base font-bold text-gray-900">
-                                {personalInfo.title}
+                                <Words text={personalInfo.title} />
                             </p>
                             <p className="mt-4 max-w-2xl text-sm text-gray-800">
-                                {personalInfo.bio}
+                                <Words text={personalInfo.bio} />
                                 <button
                                     type="button"
                                     className="bio-sun"
@@ -73,15 +74,15 @@ export default function Hero({ personalInfo }: HeroProps) {
                                     aria-pressed={dark}
                                     aria-label={dark ? 'Turn off dark mode' : 'Turn on dark mode'}
                                 >
-                                    ☀︎
+                                    <span className="bg-white px-0.5">☀︎</span>
                                 </button>
                             </p>
                             <p className="mt-3 text-sm text-gray-700">
                                 <a href={`mailto:${personalInfo.email}`} className="hover:underline">
-                                    {personalInfo.email}
+                                    <Words text={personalInfo.email} />
                                 </a>
                                 <span className="mx-2 text-gray-400">·</span>
-                                {personalInfo.location}
+                                <Words text={personalInfo.location} />
                             </p>
                         </div>
                         {links.length > 0 && (
@@ -95,7 +96,7 @@ export default function Hero({ personalInfo }: HeroProps) {
                                             rel="noopener noreferrer"
                                             className="text-gray-900 underline underline-offset-2 hover:text-gray-600"
                                         >
-                                            {link.label}
+                                            <Words text={link.label} />
                                         </a>
                                     </span>
                                 ))}
