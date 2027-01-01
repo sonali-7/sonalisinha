@@ -1,6 +1,11 @@
+'use client'
+
 import profileData from '@/data/profile.json'
+import { usePathname } from 'next/navigation'
 
 export default function Footer() {
+    const pathname = usePathname()
+    if (pathname.startsWith('/play')) return null
     const { socialLinks, name } = profileData.personalInfo
     const links = [
         socialLinks.github && { href: socialLinks.github, label: 'GitHub' },
