@@ -2,6 +2,7 @@
 
 import profileData from '@/data/profile.json'
 import { usePathname } from 'next/navigation'
+import Words from '@/components/Words'
 
 export default function Footer() {
     const pathname = usePathname()
@@ -14,9 +15,9 @@ export default function Footer() {
     ].filter(Boolean) as { href: string; label: string }[]
 
     return (
-        <footer className="border-t border-gray-200 py-4">
+        <footer className="relative z-10 border-t border-gray-200 py-4">
             <div className="section-container flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-gray-600">
-                <p>© {new Date().getFullYear()} {name}</p>
+                <p><Words text={`© ${new Date().getFullYear()} ${name}`} /></p>
                 <p>
                     {links.map((link, index) => (
                         <span key={link.label}>
@@ -27,7 +28,7 @@ export default function Footer() {
                                 rel="noopener noreferrer"
                                 className="text-gray-900 underline underline-offset-2 hover:text-gray-600"
                             >
-                                {link.label}
+                                <Words text={link.label} />
                             </a>
                         </span>
                     ))}

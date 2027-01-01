@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Words from '@/components/Words'
 
 export default function Navigation() {
     const navLinks = [
@@ -16,7 +17,7 @@ export default function Navigation() {
             <div className="max-w-3xl mx-auto px-5 sm:px-6">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
                     <Link href="/#home" className="text-sm font-bold text-gray-900">
-                        Sonali Sinha
+                        <Words text="Sonali Sinha" />
                     </Link>
                     <div className="flex flex-wrap gap-x-4 gap-y-1">
                         {navLinks.map((link) => (
@@ -25,7 +26,7 @@ export default function Navigation() {
                                 href={link.href}
                                 className="text-sm text-gray-700 hover:text-gray-900 hover:underline underline-offset-2"
                             >
-                                {link.label}
+                                <Words text={link.label} />
                             </Link>
                         ))}
                     </div>
