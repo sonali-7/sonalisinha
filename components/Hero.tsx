@@ -23,12 +23,28 @@ interface HeroProps {
 
 export default function Hero({ personalInfo }: HeroProps) {
     const [photoSrc, setPhotoSrc] = useState(personalInfo.photo || '')
+    const [dark, setDark] = useState(false)
 
     useEffect(() => {
         if (personalInfo.photo) {
             setPhotoSrc(withBasePath(personalInfo.photo))
         }
     }, [personalInfo.photo])
+
+    useEffect(() => {
+        setDark(document.documentElement.classList.contains('dark'))
+    }, [])
+
+    const toggleDark = () => {
+        const next = !document.documentElement.classList.contains('dark')
+        document.documentElement.classList.toggle('dark', next)
+        try {
+            localStorage.setItem('theme', next ? 'dark' : 'light')
+        } catch {
+            // Ignore storage failures; the class still applies for this visit.
+        }
+        setDark(next)
+    }
 
     const links = [
         personalInfo.socialLinks.github && { href: personalInfo.socialLinks.github, label: 'GitHub' },
@@ -48,9 +64,17 @@ export default function Hero({ personalInfo }: HeroProps) {
                             <p className="mt-1 text-base font-bold text-gray-900">
                                 {personalInfo.title}
                             </p>
-                            <p className="bio-line relative mt-4 max-w-2xl text-sm text-gray-800">
-                                <span className="bio-text">{personalInfo.bio}</span>
-                                <span className="bio-sun" aria-hidden="true">☀︎</span>
+                            <p className="mt-4 max-w-2xl text-sm text-gray-800">
+                                {personalInfo.bio}
+                                <button
+                                    type="button"
+                                    className="bio-sun"
+                                    onClick={toggleDark}
+                                    aria-pressed={dark}
+                                    aria-label={dark ? 'Turn off dark mode' : 'Turn on dark mode'}
+                                >
+                                    ☀︎
+                                </button>
                             </p>
                             <p className="mt-3 text-sm text-gray-700">
                                 <a href={`mailto:${personalInfo.email}`} className="hover:underline">
@@ -83,7 +107,7 @@ export default function Hero({ personalInfo }: HeroProps) {
                             <img
                                 src={photoSrc}
                                 alt={personalInfo.name}
-                                className="h-[130%] w-[150%] object-cover scale-125 origin-right"
+                                className="h-[110%] w-[100%] max-w-none object-cover scale-150 object-bottom"
                                 onError={(e) => {
                                     const target = e.target as HTMLImageElement
                                     if (target.src.includes('/sonalisinha/')) {

@@ -43,35 +43,68 @@
     display: none;
 }
 
-@property --p {
-    syntax: "<percentage>";
-    inherits: true;
-    initial-value: 10%;
+.bio-sun {
+    margin-left: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    vertical-align: baseline;
 }
 
-.bio-line {
-    --p: 5%;
-    animation: bio-walk 2.5s linear forwards;
+.bio-sun:hover,
+.bio-sun:focus-visible {
+    opacity: 0.7;
 }
 
-.bio-text {
-    clip-path: inset(0 calc(100% - var(--p)) 0 0);
+.bio-sun:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
 }
 
-
-@keyframes bio-walk {
-    to {
-        --p: 100%;
-    }
+html.dark {
+    color-scheme: dark;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .bio-line {
-        animation: none;
-        --p: 100%;
-    }
+html.dark body,
+html.dark .bg-white {
+    background-color: #1c1c1c;
+}
 
-    .bio-sun {
-        display: none;
-    }
+html.dark .bg-gray-100 {
+    background-color: #2a2a2a;
+}
+
+html.dark,
+html.dark body,
+html.dark .text-gray-900,
+html.dark .hover\:text-gray-900:hover {
+    color: #f3f0ea;
+}
+
+html.dark .text-gray-800 {
+    color: #e4e0d8;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .hover\:text-gray-600:hover {
+    color: #b7b3ab;
+}
+
+html.dark .text-gray-500,
+html.dark .text-gray-400 {
+    color: #8f8b84;
+}
+
+html.dark .border-gray-900 {
+    border-color: #f3f0ea;
+}
+
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+    border-color: #3f3f3f;
 }
