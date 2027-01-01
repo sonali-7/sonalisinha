@@ -107,7 +107,7 @@ export default function Hero({ personalInfo }: HeroProps) {
                             <img
                                 src={photoSrc}
                                 alt={personalInfo.name}
-                                className="h-[110%] w-[100%] max-w-none object-cover scale-150 object-bottom"
+                                className="h-[120%] w-[105%] max-w-none object-cover scale-150 object-bottom"
                                 onError={(e) => {
                                     const target = e.target as HTMLImageElement
                                     if (target.src.includes('/sonalisinha/')) {
